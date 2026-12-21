@@ -1,0 +1,31 @@
+name: Verify staged Windows release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Staged release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      SIGNER_THUMBPRINT: ${{ vars.WINDOWS_SIGNER_THUMBPRINT }}
+    steps:
+      - name: Verify staged installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RELEASE_TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid release tag.' }
+          if ($env:SIGNER_THUMBPRINT -notmatch '^[0-9a-fA-F]{40}$') { throw 'Set the reviewed Windows signer thumbprint.' }
+          gh release download $env:RELEASE_TAG --pattern MessyBun-Setup.exe --pattern MessyBun-Setup.exe.sha256
+          if ($LASTEXITCODE -ne 0) { throw 'Required release assets absent.' }
+          $expected = (Get-Content MessyBun-Setup.exe.sha256 -Raw).Trim()
+          if ($expected -notmatch '^[a-fA-F0-9]{64}$' -or (Get-FileHash MessyBun-Setup.exe).Hash -ne $expected) { throw 'SHA-256 mismatch.' }
+          $signature = Get-AuthenticodeSignature -LiteralPath MessyBun-Setup.exe
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne $env:SIGNER_THUMBPRINT) { throw 'Signature verification failed.' }
