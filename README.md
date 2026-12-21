@@ -1,5 +1,7 @@
 # Messy Bun: Local-First AI Agent Safety Harness for Windows
 
+<img src="assets/mark.png" alt="Messy Bun logo" width="96" height="96">
+
 Messy Bun is a Windows desktop workspace for Claude Code and Codex. It uses native browser sign-in, keeps provider profiles separate, and lets you choose an account or provider between turns in a chat. Work and Personal labels control which profiles can use a folder through Messy Bun.
 
 ## Why use this
