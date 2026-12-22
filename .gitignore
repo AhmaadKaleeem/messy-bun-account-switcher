@@ -1,0 +1,18 @@
+# Installers and update files. They belong in GitHub Releases.
+*.exe
+*.msi
+*.sha256
+latest.json
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+
+# Local tools
+/.agents/
+/.claude/
+/graphify-out/
+/node_modules/
