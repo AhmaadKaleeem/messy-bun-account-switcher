@@ -15,7 +15,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Save and restore a repository with ai-safety-net.ps1
-        run: npm test
+        run: npm run test:safety-net
+      - name: Check that install.ps1 refuses a bad release
+        run: npm run test:install
       - name: Download the released installer and check its hash
         run: npm run setup -- -DownloadOnly
       - name: Check the scripts with PSScriptAnalyzer
