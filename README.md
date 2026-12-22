@@ -1,28 +1,54 @@
 # Messy Bun: Local-First AI Agent Safety Harness for Windows
 
-<img src="assets/mark.png" alt="Messy Bun logo" width="96" height="96">
+Messy Bun is a local-first Windows desktop app that runs Claude Code and Codex in one window, with multi-account switching in the middle of a chat, Work and Personal folder isolation, and Git restore points saved before an agent edits your files.
 
-Messy Bun is a Windows desktop workspace for Claude Code and Codex. It uses native browser sign-in, keeps provider profiles separate, and lets you choose an account or provider between turns in a chat. Work and Personal labels control which profiles can use a folder through Messy Bun.
+[![Messy Bun demo: Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](assets/launch-film.mp4)
+
+[Watch the 30 second film with sound](assets/launch-film.mp4) | [Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md)
 
 ## Why use this
 
-- Multi-account switching. Choose a signed-in Claude Code or Codex profile between turns and keep relevant chat context.
-- Folder isolation. Work folders block Personal profiles under the default local policy. An unlabeled folder counts as Work.
-- Restore points and local Git. Review supported changes and restore files from an available checkpoint. Checkpoints cover supported write operations and have documented limits.
-- Windows desktop workflow. Open a folder, choose a provider, review approvals, and inspect changes from one window.
+- **Work and Personal isolation.** Label each folder and each account. Messy Bun refuses to send a Work folder to an account that you have not marked Work, and an unlabeled folder counts as Work. Each account keeps its own local profile, so one Claude Code login never reads another.
+- **Mid-Chat Provider Switching.** Move a chat from Claude Code to Codex, or to another account, between turns. The next agent gets the recent turns, plus a short summary when the chat is long. Usage for each account is on one screen, as the provider reports it.
+- **Automatic Git Parachute.** Before an agent that can edit starts work, Messy Bun saves the folder to a private Git store outside your repository. Your branch, staging area and history stay as they were. Undo one change and keep the others, or restore files from an earlier point.
+- **Windows Native.** A Rust and Tauri 2 app for Windows 11. The installer is 30.7 MB, installs for your user account and needs no administrator rights.
+
+| Move the chat | Undo one change | Keep client code apart |
+|---|---|---|
+| ![A chat that started in Claude Code continues in Codex, which adds the test](assets/switch-account.webp) | ![A code review in Messy Bun with an Undo button for one changed file](assets/undo-change.webp) | ![Work and Personal labels for folders and for Claude Code accounts](assets/work-folder.webp) |
 
 ## Quick Start
 
-A public Windows installer is pending qualification. When a signed release is published, download the installer and its SHA-256 sidecar from Releases, or use the PowerShell script in this repository. The script checks the release checksum and the expected signer before launch.
+You need Windows 11, [Git](https://git-scm.com/downloads/win), and Claude Code, Codex or both.
 
-After installation, open Messy Bun, select a folder, and use Add account to sign into Claude Code or Codex on the provider's site. Review the folder and profile labels before sending a message.
+1. Download the [install script](scripts/install.ps1) and run it. It downloads the beta installer, checks its SHA-256 hash, and starts it only if the hash is correct.
 
-## Integrations and Compatibility
+   ```powershell
+   Invoke-WebRequest https://raw.githubusercontent.com/AhmaadKaleeem/messy-bun-releases/main/scripts/install.ps1 -OutFile install.ps1 -UseBasicParsing
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
 
-Claude Code and Codex CLI are the native provider integrations. You can open a local Git project in your existing editor, including Cursor. Messy Bun uses its Claude Code or Codex integration to send messages. Aider and Cursor agent integration are outside the current release scope.
+2. Open Messy Bun, choose **Accounts**, and add a Claude Code or Codex account. You sign in on the provider's own page. Messy Bun never sees your password.
+3. Choose **Add folder**, label it Work or Personal, and send your first message. A new folder is read-only until you trust it.
 
-Work and Personal labels govern requests made by Messy Bun. Device-wide controls require policies outside the application.
+This is a beta, and the installer is not code signed yet. If you download it by hand, Windows SmartScreen shows a warning. The [setup guide](docs/setup.md) covers the hash check, updates, removal and the known limits.
 
-## Distribution
+## Integrations
 
-This repository holds Windows distribution documentation, release notes, and installer verification. See the [changelog](CHANGELOG.md) for availability.
+- **Claude Code CLI.** Messy Bun runs the Claude Code that is installed on your computer, with your own login, permission prompts and usage limits.
+- **Codex CLI.** Same window, same chat list. Start in one and continue in the other.
+- **Cursor IDE.** Open the same folder in Cursor and keep editing while an agent works in Messy Bun. Messy Bun does not control Cursor's own agent.
+- **Aider.** Aider runs in your terminal on the same Git repository. Messy Bun does not start Aider, but the script below adds a restore point to it.
+
+### Git restore points for any AI CLI
+
+[`scripts/ai-safety-net.ps1`](scripts/ai-safety-net.ps1) is a small MIT script that works without the app. It saves your repository, including changes you have not committed and new files, then starts the agent.
+
+```powershell
+.\ai-safety-net.ps1 claude
+.\ai-safety-net.ps1 aider --model sonnet
+```
+
+To go back, run the `git restore` command that it prints. The restore points are private Git refs, so your branches and tags stay clean.
+
+The app is closed source. The scripts in this repository are open source under the [MIT License](LICENSE). Messy Bun is an independent project. Anthropic and OpenAI do not make or endorse it. Report a problem or ask for a feature in [Issues](https://github.com/AhmaadKaleeem/messy-bun-releases/issues).

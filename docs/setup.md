@@ -1,0 +1,74 @@
+# Set up Messy Bun on Windows
+
+## Before you start
+
+- Use Windows 11.
+- Install [Git](https://git-scm.com/downloads/win).
+- Install Claude Code, Codex or both. Messy Bun finds them on your computer.
+
+## Install with the script
+
+1. Download [`install.ps1`](../scripts/install.ps1) and read it.
+2. Run it:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+The script saves the installer in `%LOCALAPPDATA%\MessyBunSetup`. It deletes the file if the SHA-256 hash is wrong. Add `-DownloadOnly` to check the installer without starting it.
+
+## Install by hand
+
+1. Download `MessyBun-Setup.exe` from the [release page](https://github.com/AhmaadKaleeem/messy-bun-releases/releases).
+2. Compare its hash with the hash in the release notes:
+
+   ```powershell
+   (Get-FileHash .\MessyBun-Setup.exe -Algorithm SHA256).Hash
+   ```
+
+3. If the hash is the same, start the installer.
+
+The beta is not code signed, so Windows SmartScreen shows a warning. A correct hash proves that the file is the released file. It does not replace a signature.
+
+## Add accounts
+
+1. Open **Accounts** and add each account that you use.
+2. Sign in on the provider's own page.
+3. Before you add a second account for one provider, sign out in your browser or use a private window. If you do not, the browser can use the first account again.
+
+The terms and usage limits of each provider apply to your accounts.
+
+## Label folders and accounts
+
+- A folder counts as Work until you label it. An account counts as Personal until you label it.
+- Messy Bun refuses to send a Work folder to a Personal account.
+- An administrator can set the labels with a machine policy.
+
+Labels control only the requests that Messy Bun sends. They do not stop copy and paste, a separate CLI or a changed program. To control hostile users, enforce access outside the app.
+
+## Restore points
+
+Messy Bun saves a folder before an agent that can edit starts work. If it cannot save the folder, the agent does not start.
+
+A restore point does not include:
+
+- files that Git ignores and does not track
+- files larger than 10 MB
+- files with common secret names, such as `.env` and `.pem`
+
+A restore point cannot undo an action outside the folder.
+
+## Update
+
+The beta does not update itself. Download the new `install.ps1` and run it. The installer replaces the app and keeps your chats, accounts and settings.
+
+## Remove
+
+Open **Settings > Apps > Installed apps** in Windows and uninstall Messy Bun Agent. Your chats stay on the computer unless you select the option to delete the app data.
+
+## Known limits of the beta
+
+- The installer is not code signed.
+- The installer was not tested on a clean Windows computer.
+- Two signed-in accounts of one provider were not tested together live.
+- There is no version for macOS or Linux.
