@@ -47,11 +47,26 @@ jobs:
           }
           if ($app.MainWindowHandle -eq 0) { throw 'The app opened no window in 60 seconds.' }
           Start-Sleep -Seconds 10
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
-          $image = New-Object Drawing.Bitmap $bounds.Width, $bounds.Height
-          [Drawing.Graphics]::FromImage($image).CopyFromScreen($bounds.Location, [Drawing.Point]::Empty, $bounds.Size)
+          # Windows can show its own setup screen on top, so take a picture of the app window and not of the desktop.
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -Namespace Native -Name Window -MemberDefinition @'
+          [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr target, uint flags);
+          [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, int[] bounds);
+          '@
+          $bounds = New-Object int[] 4
+          $null = [Native.Window]::GetWindowRect($app.MainWindowHandle, $bounds)
+          $image = New-Object Drawing.Bitmap ($bounds[2] - $bounds[0]), ($bounds[3] - $bounds[1])
+          $graphics = [Drawing.Graphics]::FromImage($image)
+          $target = $graphics.GetHdc()
+          $isDrawn = [Native.Window]::PrintWindow($app.MainWindowHandle, $target, 2)
+          $graphics.ReleaseHdc($target)
+          if (-not $isDrawn) { throw 'Windows could not draw the app window.' }
+          $colors = @{}
+          foreach ($x in 0..99) { foreach ($y in 0..99) {
+            $colors[$image.GetPixel([int]($image.Width * $x / 100), [int]($image.Height * $y / 100)).ToArgb()] = $true
+          } }
           $image.Save("$PWD\first-start.png")
+          if ($colors.Count -lt 10) { throw "The app window looks empty. It has $($colors.Count) colors." }
           $app.Refresh()
           if ($app.HasExited -or -not $app.Responding) { throw 'The app stopped or does not respond.' }
           "Window '$($app.MainWindowTitle)' opened after $second seconds."
