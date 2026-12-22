@@ -1,5 +1,14 @@
 # Changelog
 
+## Repository changes after 0.1.0-beta.1 (2026-12-23)
+
+The app and its installer did not change.
+
+- `scripts/install.ps1` finds the latest release. It compares the installer with two hashes, checks a signature if there is one, and deletes the download when the installer closes.
+- `scripts/ai-safety-net.ps1` now works in three cases that failed. It stops when the agent command does not exist. It saves when `core.safecrlf` is `true` and when Git has no name and email.
+- An automatic test installs, opens and removes the app on new Windows 11 (ARM) and Windows Server 2025 computers.
+- Add guides for the restore point script, for problems and for supported tools. Add a security policy and issue forms.
+
 ## 0.1.0-beta.1 (2026-12-22)
 
 The first public beta for Windows 11. See the [release page](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.1).

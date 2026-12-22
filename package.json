@@ -3,7 +3,7 @@
   "version": "0.1.0-beta.1",
   "private": true,
   "description": "PowerShell scripts that install Messy Bun on Windows and save Git restore points for Claude Code, Codex and Aider.",
-  "keywords": ["claude-code", "windows", "git-restore", "multi-account", "local-first", "aider-alternative"],
+  "keywords": ["claude-code", "windows", "git-restore", "multi-account", "codex", "powershell"],
   "homepage": "https://github.com/AhmaadKaleeem/messy-bun-account-switcher#readme",
   "repository": {
     "type": "git",

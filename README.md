@@ -1,12 +1,12 @@
 # Messy Bun
 
-Messy Bun is a Windows desktop app for using multiple Claude Code and Codex accounts. You can switch accounts in the middle of a chat and carry on from where you were.
+Messy Bun is a Windows desktop app for using multiple Claude Code and Codex accounts. You can switch accounts in the middle of a chat and carry on from where you were. It saves a Git restore point before an agent edits your files, and your chats stay on your PC.
 
-[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.1)
+[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/latest)
 
 Here Claude Code is at 97% of its 5 hour limit, so the chat moves to Codex, which writes the missing test.
 
-[Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md) | [Download the 30 second film with sound](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/raw/main/assets/launch-film.mp4)
+[Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/latest) | [Setup guide](docs/setup.md) | [Fix a problem](docs/troubleshooting.md) | [Changelog](CHANGELOG.md) | [Download the 30 second film with sound](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/raw/main/assets/launch-film.mp4)
 
 ## Install
 
@@ -17,7 +17,7 @@ Invoke-WebRequest https://raw.githubusercontent.com/AhmaadKaleeem/messy-bun-acco
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-[The script](scripts/install.ps1) downloads the 31 MB installer and runs it only if the SHA-256 hash matches. You don't need admin rights. The beta isn't code signed yet, so if you download the installer by hand, Windows SmartScreen will warn you.
+[The script](scripts/install.ps1) gets the latest release (31 MB) and runs the installer only if its SHA-256 hash matches. You don't need admin rights. The beta isn't code signed yet, so if you download the installer by hand, Windows SmartScreen will warn you.
 
 Then open **Accounts**, add an account and sign in on the provider's own page. Choose **Add folder**, label it Work or Personal, and send a message. New folders are read-only until you trust them. When a new version comes out, an update button appears in the title bar.
 
@@ -25,7 +25,7 @@ Sign in to each account in its own browser profile or in an Incognito window. Ot
 
 ## Switch Claude Code or Codex accounts mid-chat
 
-Add your Claude Code and Codex accounts once. Each one keeps its own sign-in and shows its own usage limits. When an account reaches 80% of a limit, Messy Bun lists the other accounts you can use. Pick one and send your next message in the same chat. The new account gets up to the last 8 turns (long ones are shortened), plus the chat's summary if it has one.
+Add your Claude Code and Codex accounts once. Each one keeps its own sign-in and shows its own usage limits. At 80% of a limit, Messy Bun tells you and shows your other accounts. It never switches by itself. To move the chat, pick an account and send your next message. The new account gets up to the last 8 turns (long ones are shortened), plus the chat's summary if it has one.
 
 ![A chat that started in Claude Code continues in Codex, which adds the test](assets/switch-account.webp)
 
@@ -55,11 +55,11 @@ Yes. Messy Bun runs the Claude Code and Codex already on your PC, with your own 
 
 ### Does it see my password or my code?
 
-You sign in on the provider's page, so Messy Bun never sees your password. Chats, account profiles and saved files stay on your PC. Your prompts and code go to Claude Code or Codex, under the account you picked.
+You sign in on the provider's page, so Messy Bun never sees your password. Chats, account profiles and saved files stay on your PC. Your prompts and code go to Claude Code or Codex, under the account you picked. The app has no analytics. The [security policy](SECURITY.md) explains what it sends and where.
 
 ### Does it work with Cursor or Aider?
 
-You can keep the same folder open in Cursor or Aider while you use Messy Bun, but it doesn't run or control either of them. For Aider, use the script below.
+You can keep the same folder open in Cursor or Aider while you use Messy Bun, but it doesn't run or control either of them. For Aider, use the script below. See [which tools work with it](docs/integrations.md).
 
 ### Is there a Mac or Linux version?
 
@@ -78,6 +78,10 @@ If you only want the undo part, [`ai-safety-net.ps1`](scripts/ai-safety-net.ps1)
 .\ai-safety-net.ps1 aider --model sonnet
 ```
 
-It prints the `git restore` command that takes you back. Your branches and tags don't change. Files in `.gitignore` aren't saved.
+It prints the `git restore` command that takes you back. Your branches and tags don't change. Files in `.gitignore` aren't saved. The [script guide](docs/ai-safety-net.md) shows how to get one file back and what it can't save.
 
-Messy Bun is an independent project. It isn't made or endorsed by Anthropic or OpenAI. Bugs and requests go in [Issues](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues).
+## Help and feedback
+
+Try [Fix a problem](docs/troubleshooting.md) first. If that doesn't help, or you want something Messy Bun doesn't do, [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues/new/choose). Report security problems [privately](SECURITY.md).
+
+Messy Bun is an independent project. It isn't made or endorsed by Anthropic or OpenAI.

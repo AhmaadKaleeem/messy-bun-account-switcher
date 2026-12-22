@@ -4,7 +4,7 @@
 
 - Use Windows 11.
 - Install [Git](https://git-scm.com/downloads/win).
-- Install Claude Code, Codex or both. Messy Bun finds them on your computer.
+- Install Claude Code, Codex or both. Messy Bun finds them on your computer. If it finds none, the **Accounts** page can install them with WinGet.
 
 ## Install with the script
 
@@ -15,7 +15,19 @@
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-The script saves the installer in `%LOCALAPPDATA%\MessyBunSetup`. It deletes the file if the SHA-256 hash is wrong. Add `-DownloadOnly` to check the installer without starting it.
+The script does these steps:
+
+1. It asks GitHub for the latest release.
+2. It downloads the installer to `%LOCALAPPDATA%\MessyBunSetup`.
+3. It compares the SHA-256 hash with the hash in the release and the hash that GitHub calculated.
+4. It starts the installer only if the hashes are the same. If they are not, it deletes the file.
+5. It deletes the download when the installer closes.
+
+The script does not need administrator rights and does not change a Windows security setting. The installer puts the app in your own user folder.
+
+- To see what the script would do, add `-WhatIf`.
+- To download and check the installer without starting it, add `-DownloadOnly`. The file stays in the folder.
+- To use another folder, add `-Directory` and the path.
 
 ## Install by hand
 
@@ -79,6 +91,7 @@ Open **Settings > Apps > Installed apps** in Windows and uninstall Messy Bun Age
 ## Known limits of the beta
 
 - The installer is not code signed.
-- The installer was not tested on a clean Windows computer.
+- An automatic test installs, opens and removes the app on new Windows 11 (ARM) and Windows Server 2025 computers. It does not sign in or send a message.
+- An update from one version to the next was not tested, because there is only one version.
 - Two signed-in accounts of one provider were not tested together live.
 - There is no version for macOS or Linux.
