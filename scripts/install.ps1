@@ -33,10 +33,10 @@ foreach ($module in 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Securi
 
 # Change these two lines for each release. Take the hash from the release notes.
 $Version = 'v0.1.0-beta.1'
-$ExpectedHash = '7451D4F32033B2193C9A2722D657D9B7D280E38AF011A5D4C2B56D901CB864DD'
+$ExpectedHash = '54B8C2B82D3C6D67FAF81F621332A7198EC612BA9DA85D7FCBEEAE6A4F336AC0'
 
 $AssetName = 'MessyBun-Setup.exe'
-$Url = "https://github.com/AhmaadKaleeem/messy-bun-releases/releases/download/$Version/$AssetName"
+$Url = "https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/download/$Version/$AssetName"
 
 # 1. Check the computer.
 if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem) {
@@ -46,7 +46,7 @@ if ([Environment]::OSVersion.Version.Build -lt 22000) {
     Write-Warning 'Messy Bun is made for Windows 11. It is not tested on this version of Windows.'
 }
 if ($ExpectedHash -notmatch '^[a-fA-F0-9]{64}$') {
-    throw "Messy Bun $Version is not published yet. See https://github.com/AhmaadKaleeem/messy-bun-releases/releases"
+    throw "Messy Bun $Version is not published yet. See https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases"
 }
 
 # 2. Download the installer.
