@@ -2,24 +2,24 @@
 
 Messy Bun is a Windows desktop app for using multiple Claude Code and Codex accounts. You can switch accounts in the middle of a chat and carry on from where you were.
 
-[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1)
+[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.1)
 
 Here Claude Code is at 97% of its 5 hour limit, so the chat moves to Codex, which writes the missing test.
 
-[Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md) | [Download the 30 second film with sound](https://github.com/AhmaadKaleeem/messy-bun-releases/raw/main/assets/launch-film.mp4)
+[Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md) | [Download the 30 second film with sound](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/raw/main/assets/launch-film.mp4)
 
 ## Install
 
 You need Windows 11, [Git](https://git-scm.com/downloads/win), and Claude Code or Codex (or both). Paste this into PowerShell:
 
 ```powershell
-Invoke-WebRequest https://raw.githubusercontent.com/AhmaadKaleeem/messy-bun-releases/main/scripts/install.ps1 -OutFile install.ps1 -UseBasicParsing
+Invoke-WebRequest https://raw.githubusercontent.com/AhmaadKaleeem/messy-bun-account-switcher/main/scripts/install.ps1 -OutFile install.ps1 -UseBasicParsing
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-[The script](scripts/install.ps1) downloads the 30.7 MB installer and runs it only if the SHA-256 hash matches. You don't need admin rights. The beta isn't code signed yet, so if you download the installer by hand, Windows SmartScreen will warn you.
+[The script](scripts/install.ps1) downloads the 31 MB installer and runs it only if the SHA-256 hash matches. You don't need admin rights. The beta isn't code signed yet, so if you download the installer by hand, Windows SmartScreen will warn you.
 
-Then open **Accounts**, add an account and sign in on the provider's own page. Choose **Add folder**, label it Work or Personal, and send a message. New folders are read-only until you trust them.
+Then open **Accounts**, add an account and sign in on the provider's own page. Choose **Add folder**, label it Work or Personal, and send a message. New folders are read-only until you trust them. When a new version comes out, an update button appears in the title bar.
 
 If you're adding a second Claude or Codex account, open its sign-in page in a private window. Otherwise your browser may sign you in to the first one again.
 
@@ -29,7 +29,7 @@ Add your Claude Code and Codex accounts once. Each one keeps its own sign-in and
 
 ![A chat that started in Claude Code continues in Codex, which adds the test](assets/switch-account.webp)
 
-Switching between Claude Code and Codex has been tested with real accounts. Two live accounts from the same provider haven't been tested together yet, so please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-releases/issues) if that goes wrong for you.
+Switching between Claude Code and Codex has been tested with real accounts. Two live accounts from the same provider haven't been tested together yet, so please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues) if that goes wrong for you.
 
 Claude Desktop users have an [open request](https://github.com/anthropics/claude-code/issues/18435) for account switching, with 1,697 reactions as of December 2026.
 
@@ -80,4 +80,4 @@ If you only want the undo part, [`ai-safety-net.ps1`](scripts/ai-safety-net.ps1)
 
 It prints the `git restore` command that takes you back. Your branches and tags don't change. Files in `.gitignore` aren't saved.
 
-Messy Bun is an independent project. It isn't made or endorsed by Anthropic or OpenAI. Bugs and requests go in [Issues](https://github.com/AhmaadKaleeem/messy-bun-releases/issues).
+Messy Bun is an independent project. It isn't made or endorsed by Anthropic or OpenAI. Bugs and requests go in [Issues](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues).

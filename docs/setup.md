@@ -19,7 +19,7 @@ The script saves the installer in `%LOCALAPPDATA%\MessyBunSetup`. It deletes the
 
 ## Install by hand
 
-1. Download `MessyBun-Setup.exe` from the [release page](https://github.com/AhmaadKaleeem/messy-bun-releases/releases).
+1. Download `MessyBun-Setup.exe` from the [release page](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases).
 2. Compare its hash with the hash in the release notes:
 
    ```powershell
@@ -60,7 +60,9 @@ A restore point cannot undo an action outside the folder.
 
 ## Update
 
-Version 0.1.0-beta.1 does not update itself. Download the new `install.ps1` and run it. The installer replaces the app and keeps your chats, accounts and settings.
+Messy Bun looks for a new version on GitHub when it starts. If there is one, the title bar shows an update button. Select it to install the new version. The button is off while a chat runs, because the update restarts the app. The app installs only an update that has the Messy Bun update signature.
+
+The first build of beta 1 does not have this button. If you installed Messy Bun before 21:25 UTC on 22 December 2026, download `install.ps1` again and run it. The installer replaces the app and keeps your chats, accounts and settings.
 
 ## Remove
 
