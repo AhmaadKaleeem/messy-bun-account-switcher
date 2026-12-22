@@ -1,0 +1,40 @@
+name: Something is broken
+description: A problem with the app, the installer or a script
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Remove keys, email addresses and private code before you send it.
+  - type: dropdown
+    id: part
+    attributes:
+      label: What is broken?
+      options:
+        - Installer or install.ps1
+        - Accounts and sign-in
+        - Switching a chat to another account
+        - Work and Personal labels
+        - Undo and restore points
+        - ai-safety-net.ps1
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Tell us what you did, what you expected and what you saw. Copy the exact message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Select Copy diagnostics at the bottom of the sidebar and paste the text here. It has no chats or account names.
+      render: text
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press the Windows key, type winver and press Enter.
+      placeholder: Windows 11 24H2
