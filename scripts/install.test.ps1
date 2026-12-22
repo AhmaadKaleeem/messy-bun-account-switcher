@@ -4,6 +4,10 @@
 [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidOverwritingBuiltInCmdlets', '', Justification = 'The fake GitHub replaces the web cmdlets.')]
 param()
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell cannot find these modules by name when PowerShell 7 starts it.
+foreach ($module in 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Security') {
+    Import-Module (Join-Path $PSHOME "Modules/$module")
+}
 $Failed = $false
 $install = Join-Path $PSScriptRoot 'install.ps1'
 $work = Join-Path $env:TEMP "install-test-$PID"
