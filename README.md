@@ -2,9 +2,9 @@
 
 Messy Bun runs Claude Code and Codex in one Windows desktop app. It has multi-account switching in the middle of a chat, refuses to send a Work folder to a Personal account, and saves Git restore points before an agent edits your files.
 
-[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](assets/launch-film.mp4)
+[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1)
 
-[Watch the 30 second film with sound](assets/launch-film.mp4) | [Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md)
+[Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1) | [Download the 30 second film with sound](https://github.com/AhmaadKaleeem/messy-bun-releases/raw/main/assets/launch-film.mp4) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md)
 
 ## Why use this
 
