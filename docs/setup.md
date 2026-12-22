@@ -44,7 +44,7 @@ The beta is not code signed, so Windows SmartScreen shows a warning. A correct h
 
 ## Add accounts
 
-1. Open **Accounts** and add each account that you use.
+1. Open **Accounts**. Add each account that you use, for example Claude Code and Codex, or a work and a personal account.
 2. Sign in on the provider's own page. Messy Bun never sees your password.
 3. Sign in to each account in its own browser profile or in a private window. Chrome calls this window Incognito. Edge calls it InPrivate.
 4. Before you approve, make sure that the page shows the correct account.

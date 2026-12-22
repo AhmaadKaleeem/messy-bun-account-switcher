@@ -1,6 +1,6 @@
 # Messy Bun
 
-Messy Bun is a Windows desktop app for using multiple Claude Code and Codex accounts. You can switch accounts in the middle of a chat and carry on from where you were. It saves a Git restore point before an agent edits your files, and your chats stay on your PC.
+Messy Bun is a Windows desktop app that runs both Claude Code and Codex. You can move a chat from one to the other and carry on from where you were, and you can keep your work and personal accounts apart. It saves a Git restore point before an agent edits your files, and your chats stay on your PC.
 
 [![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/latest)
 
@@ -21,23 +21,27 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 Then open **Accounts**, add an account and sign in on the provider's own page. Choose **Add folder**, label it Work or Personal, and send a message. New folders are read-only until you trust them. When a new version comes out, an update button appears in the title bar.
 
-Sign in to each account in its own browser profile or in an Incognito window. Otherwise your browser may sign you in to the first account again. The [setup guide](docs/setup.md#add-accounts) shows how.
+If you add a work and a personal account from the same provider, sign in to each one in its own browser profile or in an Incognito window. Otherwise your browser may sign you in to the first account again. The [setup guide](docs/setup.md#add-accounts) shows how.
 
-## Switch Claude Code or Codex accounts mid-chat
+## Switch between Claude Code and Codex mid-chat
 
-Add your Claude Code and Codex accounts once. Each one keeps its own sign-in and shows its own usage limits. At 80% of a limit, Messy Bun tells you and shows your other accounts. It never switches by itself. To move the chat, pick an account and send your next message. The new account gets up to the last 8 turns (long ones are shortened), plus the chat's summary if it has one.
+Sign in to Claude Code and Codex once. Each one keeps its own sign-in and shows its own usage limits. To move a chat, pick the other one and send your next message. It gets up to the last 8 turns (long ones are shortened), plus the chat's summary if it has one.
+
+At 80% of a limit, Messy Bun tells you, so you can move the chat before you're cut off. It never switches by itself.
 
 ![A chat that started in Claude Code continues in Codex, which adds the test](assets/switch-account.webp)
 
-Switching between Claude Code and Codex has been tested with real accounts. Two live accounts from the same provider haven't been tested together yet, so please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues) if that goes wrong for you.
-
-Claude Desktop users have an [open request](https://github.com/anthropics/claude-code/issues/18435) for account switching, with 1,697 reactions as of December 2026.
+This has been tested with real accounts, in both directions.
 
 ## Keep work and personal accounts apart
 
 Label each folder and each account Work or Personal. Messy Bun won't send a Work folder to an account you haven't marked Work, and a folder with no label counts as Work. This only covers what you send through Messy Bun. It can't stop you pasting code somewhere else.
 
-![Work and Personal labels for folders and for Claude Code accounts](assets/work-folder.webp)
+![Accounts in Messy Bun with their labels, and the rule that a Work folder never goes to a Personal account](assets/work-folder.webp)
+
+The two accounts can be from the same provider, such as a work and a personal Claude Code account. Two live accounts from one provider haven't been tested together yet, so please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues) if that goes wrong for you.
+
+People have asked for the same thing in Claude Desktop, where you have to sign out to change accounts. That [request](https://github.com/anthropics/claude-code/issues/18435) had 1,697 reactions in December 2026.
 
 ## Undo what an agent changed
 
@@ -49,9 +53,9 @@ This works in folders that don't use Git. In folders that do, your branch, stage
 
 ## Questions
 
-### Can I use multiple Claude Code accounts?
+### Can I use my work and personal Claude Code accounts on one PC?
 
-Yes. Messy Bun runs the Claude Code and Codex already on your PC, with your own sign-ins. Your provider's terms and limits still apply to each account, so check them first.
+Yes. Each account keeps its own sign-in and its own profile, and Messy Bun runs the Claude Code already on your PC. It doesn't change your usage limits. Your provider's terms apply to each account, so check them first.
 
 ### Does it see my password or my code?
 
