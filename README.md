@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 Then open **Accounts**, add an account and sign in on the provider's own page. Choose **Add folder**, label it Work or Personal, and send a message. New folders are read-only until you trust them. When a new version comes out, an update button appears in the title bar.
 
-If you're adding a second Claude or Codex account, open its sign-in page in a private window. Otherwise your browser may sign you in to the first one again.
+Sign in to each account in its own browser profile or in an Incognito window. Otherwise your browser may sign you in to the first account again. The [setup guide](docs/setup.md#add-accounts) shows how.
 
 ## Switch Claude Code or Codex accounts mid-chat
 

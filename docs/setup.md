@@ -33,8 +33,16 @@ The beta is not code signed, so Windows SmartScreen shows a warning. A correct h
 ## Add accounts
 
 1. Open **Accounts** and add each account that you use.
-2. Sign in on the provider's own page.
-3. Before you add a second account for one provider, sign out in your browser or use a private window. If you do not, the browser can use the first account again.
+2. Sign in on the provider's own page. Messy Bun never sees your password.
+3. Sign in to each account in its own browser profile or in a private window. Chrome calls this window Incognito. Edge calls it InPrivate.
+4. Before you approve, make sure that the page shows the correct account.
+
+Your normal browser window can still be signed in to the first account. If you use that window again, you can add the first account twice.
+
+The sign-in page always opens in your default browser. To move it to the other profile or the private window:
+
+- For Codex, select **Copy link** in the sign-in window of Messy Bun. Open the link in the other profile or the private window.
+- For Claude Code, Messy Bun has no link to copy. Copy the address from the page that opened, and open it in the other profile or the private window. You can also sign out of Claude in your browser and start again.
 
 The terms and usage limits of each provider apply to your accounts.
 
