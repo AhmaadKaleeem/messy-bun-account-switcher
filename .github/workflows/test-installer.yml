@@ -1,0 +1,78 @@
+name: Test the installer
+# Installs, opens and removes the latest published release on new Windows computers.
+on:
+  release:
+    types: [published]
+  push:
+    paths: [scripts/install.ps1, .github/workflows/test-installer.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        # windows-11-arm is Windows 11. It runs the x64 app through emulation. windows-2025 is a Windows Server x64 computer.
+        os: [windows-11-arm, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download with install.ps1
+        run: .\scripts\install.ps1 -DownloadOnly -Directory setup
+      - name: Install and check that Windows lists the app for this user only
+        run: |
+          $setup = Start-Process -FilePath setup\MessyBun-Setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "The installer stopped with code $($setup.ExitCode)." }
+          $key = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+          $entry = Get-ItemProperty "HKCU:\$key" | Where-Object DisplayName -EQ 'Messy Bun Agent'
+          if (-not $entry) { throw 'Windows does not list Messy Bun for this user.' }
+          if (Get-ItemProperty "HKLM:\$key" | Where-Object DisplayName -EQ 'Messy Bun Agent') { throw 'The app was installed for all users.' }
+          "APP_DIR=$($entry.InstallLocation.Trim('"'))" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $entry | Select-Object DisplayName, DisplayVersion, InstallLocation | Format-List
+      - name: Open the app and wait for its window
+        run: |
+          $app = Start-Process -FilePath (Join-Path $env:APP_DIR 'messy-bun-desktop.exe') -PassThru
+          foreach ($second in 1..60) {
+            Start-Sleep -Seconds 1
+            $app.Refresh()
+            if ($app.HasExited) { throw "The app closed with code $($app.ExitCode)." }
+            if ($app.MainWindowHandle -ne 0) { break }
+          }
+          if ($app.MainWindowHandle -eq 0) { throw 'The app opened no window in 60 seconds.' }
+          Start-Sleep -Seconds 10
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $bounds = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object Drawing.Bitmap $bounds.Width, $bounds.Height
+          [Drawing.Graphics]::FromImage($image).CopyFromScreen($bounds.Location, [Drawing.Point]::Empty, $bounds.Size)
+          $image.Save("$PWD\first-start.png")
+          $app.Refresh()
+          if ($app.HasExited -or -not $app.Responding) { throw 'The app stopped or does not respond.' }
+          "Window '$($app.MainWindowTitle)' opened after $second seconds."
+          Stop-Process -Id $app.Id
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: first-start-${{ matrix.os }}
+          path: first-start.png
+          retention-days: 14
+          if-no-files-found: error
+      - name: Remove the app and check that it is gone
+        run: |
+          Start-Process -FilePath (Join-Path $env:APP_DIR 'uninstall.exe') -ArgumentList '/S' -Wait
+          # The uninstaller continues in a copy of itself, so wait for the result.
+          foreach ($second in 1..60) {
+            $entry = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object DisplayName -EQ 'Messy Bun Agent'
+            if (-not $entry -and -not (Test-Path (Join-Path $env:APP_DIR 'messy-bun-desktop.exe'))) { break }
+            Start-Sleep -Seconds 1
+          }
+          if ($entry) { throw 'Windows still lists the app.' }
+          if (Test-Path (Join-Path $env:APP_DIR 'messy-bun-desktop.exe')) { throw 'The app files are still there.' }
+          if (-not (Test-Path (Join-Path $env:APPDATA 'local.messybun.agent'))) { throw 'The app data is gone. The guide says that chats stay.' }
+          "Removed after $second seconds. The app data stayed."
