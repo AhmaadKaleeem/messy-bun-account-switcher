@@ -26,6 +26,10 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 # Windows PowerShell downloads large files slowly when it draws the progress bar.
 $ProgressPreference = 'SilentlyContinue'
+# Windows PowerShell cannot find these modules by name when PowerShell 7 starts it.
+foreach ($module in 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Security') {
+    Import-Module (Join-Path $PSHOME "Modules/$module")
+}
 
 # Change these two lines for each release. Take the hash from the release notes.
 $Version = 'v0.1.0-beta.1'
