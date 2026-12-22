@@ -60,7 +60,7 @@ A restore point cannot undo an action outside the folder.
 
 ## Update
 
-The beta does not update itself. Download the new `install.ps1` and run it. The installer replaces the app and keeps your chats, accounts and settings.
+Version 0.1.0-beta.1 does not update itself. Download the new `install.ps1` and run it. The installer replaces the app and keeps your chats, accounts and settings.
 
 ## Remove
 

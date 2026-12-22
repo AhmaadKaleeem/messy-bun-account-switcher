@@ -1,17 +1,18 @@
-# Messy Bun: Local-First AI Agent Safety Harness for Windows
+# Messy Bun, a Windows app for Claude Code and Codex
 
-Messy Bun is a local-first Windows desktop app that runs Claude Code and Codex in one window, with multi-account switching in the middle of a chat, Work and Personal folder isolation, and Git restore points saved before an agent edits your files.
+Messy Bun runs Claude Code and Codex in one Windows desktop app. It has multi-account switching in the middle of a chat, refuses to send a Work folder to a Personal account, and saves Git restore points before an agent edits your files.
 
-[![Messy Bun demo: Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](assets/launch-film.mp4)
+[![Messy Bun demo. Claude Code reaches 97% of its 5 hour limit, the chat moves to Codex, and Codex writes the missing test](assets/demo.webp)](assets/launch-film.mp4)
 
 [Watch the 30 second film with sound](assets/launch-film.mp4) | [Get the Windows beta](https://github.com/AhmaadKaleeem/messy-bun-releases/releases/tag/v0.1.0-beta.1) | [Setup guide](docs/setup.md) | [Changelog](docs/CHANGELOG.md)
 
 ## Why use this
 
-- **Work and Personal isolation.** Label each folder and each account. Messy Bun refuses to send a Work folder to an account that you have not marked Work, and an unlabeled folder counts as Work. Each account keeps its own local profile, so one Claude Code login never reads another.
-- **Mid-Chat Provider Switching.** Move a chat from Claude Code to Codex, or to another account, between turns. The next agent gets the recent turns, plus a short summary when the chat is long. Usage for each account is on one screen, as the provider reports it.
-- **Automatic Git Parachute.** Before an agent that can edit starts work, Messy Bun saves the folder to a private Git store outside your repository. Your branch, staging area and history stay as they were. Undo one change and keep the others, or restore files from an earlier point.
-- **Windows Native.** A Rust and Tauri 2 app for Windows 11. The installer is 30.7 MB, installs for your user account and needs no administrator rights.
+- **Keep client work off your personal account.** Label each folder and each account Work or Personal. Messy Bun refuses to send a Work folder to an account that you have not marked Work. An unlabeled folder counts as Work.
+- **Switch provider in the middle of a chat.** Move a chat from Claude Code to Codex, or to another account, between turns. The next agent gets the recent turns, plus a short summary when the chat is long.
+- **Get your files back.** Before an agent that can edit starts work, Messy Bun saves the folder to a private Git store outside your repository. Undo one change and keep the others, or restore files from an earlier point. Your branch, staging area and history do not change.
+- **Your chats stay on your PC.** Chats, account profiles and restore points are stored on your computer. Your prompts and code go to Claude Code or Codex under your own account.
+- **Made for Windows 11.** The app is built with Rust and Tauri. The 30.7 MB installer needs no administrator rights.
 
 | Move the chat | Undo one change | Keep client code apart |
 |---|---|---|
@@ -36,7 +37,7 @@ This is a beta, and the installer is not code signed yet. If you download it by 
 ## Integrations
 
 - **Claude Code CLI.** Messy Bun runs the Claude Code that is installed on your computer, with your own login, permission prompts and usage limits.
-- **Codex CLI.** Same window, same chat list. Start in one and continue in the other.
+- **Codex CLI.** Codex runs in the same window and the same chat list, so you can start in one agent and continue in the other.
 - **Cursor IDE.** Open the same folder in Cursor and keep editing while an agent works in Messy Bun. Messy Bun does not control Cursor's own agent.
 - **Aider.** Aider runs in your terminal on the same Git repository. Messy Bun does not start Aider, but the script below adds a restore point to it.
 
