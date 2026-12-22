@@ -1,0 +1,18 @@
+{
+  "name": "messy-bun-cli-wrapper",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "PowerShell scripts that install Messy Bun on Windows and save Git restore points for Claude Code, Codex and Aider.",
+  "keywords": ["claude-code", "windows", "git-restore", "multi-account", "local-first", "aider-alternative"],
+  "homepage": "https://github.com/AhmaadKaleeem/messy-bun-releases#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmaadKaleeem/messy-bun-releases.git"
+  },
+  "license": "MIT",
+  "os": ["win32"],
+  "scripts": {
+    "setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install.ps1",
+    "test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/ai-safety-net.test.ps1"
+  }
+}

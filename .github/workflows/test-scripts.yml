@@ -1,0 +1,23 @@
+name: Test scripts
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Save and restore a repository with ai-safety-net.ps1
+        run: npm test
+      - name: Download the released installer and check its hash
+        run: npm run setup -- -DownloadOnly
+      - name: Check the scripts with PSScriptAnalyzer
+        shell: pwsh
+        run: Invoke-ScriptAnalyzer -Path scripts -Recurse -Severity Warning, Error -EnableExit
