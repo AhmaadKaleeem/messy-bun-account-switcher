@@ -82,7 +82,15 @@ A restore point cannot undo an action outside the folder.
 
 Messy Bun looks for a new version on GitHub when it starts. If there is one, the title bar shows an update button. Select it to install the new version. The button is off while a chat runs, because the update restarts the app. The app installs only an update that has the Messy Bun update signature.
 
-The first build of beta 1 does not have this button. If you installed Messy Bun before 21:25 UTC on 22 December 2026, download `install.ps1` again and run it. The installer replaces the app and keeps your chats, accounts and settings.
+### From beta 1 to beta 2
+
+Beta 1 does not show the update button for beta 2. It calls itself `0.1.0`, and that number is higher than `0.1.0-beta.2`. Update by hand one time:
+
+1. Close Messy Bun.
+2. Download [`install.ps1`](../scripts/install.ps1) again and run it.
+3. The installer says that a newer version is already installed. Select **Do not uninstall** and continue.
+
+The installer replaces the app and keeps your chats, accounts and settings.
 
 ## Remove
 
@@ -92,6 +100,6 @@ Open **Settings > Apps > Installed apps** in Windows and uninstall Messy Bun Age
 
 - The installer is not code signed.
 - An automatic test installs, opens and removes the app on new Windows 11 (ARM) and Windows Server 2025 computers. It does not sign in or send a message.
-- An update from one version to the next was not tested, because there is only one version.
+- Beta 1 cannot update itself to beta 2. See [From beta 1 to beta 2](#from-beta-1-to-beta-2).
 - Two signed-in accounts of one provider were not tested together live.
 - There is no version for macOS or Linux.

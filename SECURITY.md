@@ -13,7 +13,9 @@ We fix problems in the latest release. Older versions do not get fixes.
 - Your messages and the files that an agent reads go to the provider of the account that you selected. Claude Code or Codex sends them, not a Messy Bun server. We do not run a server for the app.
 - You sign in on the provider's page. Messy Bun does not receive your password.
 - Chats, account profiles and restore points stay on your computer. An administrator or another program with your user rights can read them.
-- When the app starts, it asks GitHub for a new version. When you search for connectors, it sends your search words to the public MCP registry. If you let the app install Claude Code or Codex, it uses WinGet. The app has no analytics.
+- When the app starts, it asks GitHub for a new version. On the first start, and once a week after that, it asks for a copy of the same file with a different name. GitHub counts the downloads, so we know how many PCs use the app. The app sends no ID, account or chat data. GitHub sees your IP address, as it does for each download. We do not see it.
+- When you select **Report a problem**, your browser opens a public form on GitHub. The app fills in its version, the system type, the log folder and up to 20 recent event names. You can read and change the text before you send it.
+- When you search for connectors, the app sends your search words to the public MCP registry. If you let the app install Claude Code or Codex, it uses WinGet.
 - Claude Code and Codex are separate programs. They can send their own usage data to their makers.
 
 ## What the app does not protect

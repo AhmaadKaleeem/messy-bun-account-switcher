@@ -59,7 +59,7 @@ Yes. Each account keeps its own sign-in and its own profile, and Messy Bun runs 
 
 ### Does it see my password or my code?
 
-You sign in on the provider's page, so Messy Bun never sees your password. Chats, account profiles and saved files stay on your PC. Your prompts and code go to Claude Code or Codex, under the account you picked. The app has no analytics. The [security policy](SECURITY.md) explains what it sends and where.
+You sign in on the provider's page, so Messy Bun never sees your password. Chats, account profiles and saved files stay on your PC. Your prompts and code go to Claude Code or Codex, under the account you picked. When the app starts, it checks GitHub for a new version. That check also counts how many PCs use the app, with no ID, account or chat data. The [security policy](SECURITY.md) explains what it sends and where.
 
 ### Does it work with Cursor or Aider?
 

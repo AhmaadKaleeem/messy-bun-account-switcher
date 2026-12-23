@@ -30,7 +30,7 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics
-      description: Select Copy diagnostics at the bottom of the sidebar and paste the text here. It has no chats or account names.
+      description: Messy Bun fills this in when you select Report a problem at the bottom of the sidebar. It has no chats or account names.
       render: text
   - type: input
     id: windows

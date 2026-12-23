@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-beta.2 (2026-12-23)
+
+See the [release page](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/releases/tag/v0.1.0-beta.2).
+
+- **Report a problem** replaces **Copy diagnostics**. It opens the bug form on GitHub with the app version and recent event names filled in. You send the form yourself.
+- The update check now counts how many PCs use the app. It sends no ID, account or chat data. The [security policy](SECURITY.md) explains how it works.
+- The sidebar and Windows show the full version, `0.1.0-beta.2`.
+- Beta 1 cannot update itself to beta 2. See [From beta 1 to beta 2](docs/setup.md#from-beta-1-to-beta-2).
+
 ## Repository changes after 0.1.0-beta.1 (2026-12-23)
 
 The app and its installer did not change.
