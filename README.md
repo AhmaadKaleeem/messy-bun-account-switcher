@@ -39,7 +39,7 @@ Label each folder and each account Work or Personal. Messy Bun won't send a Work
 
 ![Accounts in Messy Bun with their labels, and the rule that a Work folder never goes to a Personal account](assets/work-folder.webp)
 
-The two accounts can be from the same provider, such as a work and a personal Claude Code account. We've tested the app with two Claude Code accounts in the same chat, and with three Codex accounts in separate chats. Each kept its own sign-in and history. If a move between two Codex accounts goes wrong for you, please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues).
+The two accounts can be from the same provider, such as a work and a personal Claude Code account. We've moved a chat between two Claude Code accounts in the app, and between two Codex accounts in an automated test. Each account kept its own sign-in and history. If a move goes wrong for you, please [open an issue](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues).
 
 People have asked for the same thing in Claude Desktop, where you have to sign out to change accounts. That [request](https://github.com/anthropics/claude-code/issues/18435) had 1,697 reactions in December 2026.
 
