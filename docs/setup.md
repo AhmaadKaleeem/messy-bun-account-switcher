@@ -101,5 +101,5 @@ Open **Settings > Apps > Installed apps** in Windows and uninstall Messy Bun Age
 - The installer is not code signed.
 - An automatic test installs, opens and removes the app on new Windows 11 (ARM) and Windows Server 2025 computers. It does not sign in or send a message.
 - A build of beta 1 from before 2026-12-23 cannot update itself. See [If you have an earlier build](#if-you-have-an-earlier-build).
-- Two live Claude Code accounts were tested in one chat. Two Codex accounts were not tested together in one chat.
+- We tested two Claude Code accounts in the same chat, and three Codex accounts in separate chats. We have no test yet of a move from one Codex account to another in the same chat.
 - There is no version for macOS or Linux.
