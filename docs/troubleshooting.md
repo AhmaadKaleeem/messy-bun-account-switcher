@@ -64,7 +64,7 @@ A restore point does not include files over 10 MB, files that Git ignores, links
 
 ### There is no update button
 
-The button shows only when there is a new version. Beta 1 never shows it for beta 2. See [From beta 1 to beta 2](setup.md#from-beta-1-to-beta-2).
+The button shows only when there is a new version. If the bottom of the sidebar does not show `0.1.0-beta.1`, you have an earlier build that cannot update itself. See [If you have an earlier build](setup.md#if-you-have-an-earlier-build).
 
 ### The update button is off
 
@@ -75,6 +75,6 @@ The update restarts the app, so the button is off while a chat runs. Wait for th
 1. In Messy Bun, select **Report a problem** at the bottom of the sidebar. Your browser opens the form on GitHub. The app version, the system type, the log folder and up to 20 recent event names are filled in. They have no chats, project names or account names.
 2. Tell us what happened and submit the form. You need a GitHub account, and the page is public.
 
-If the app does not open, use the [same form](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues/new?template=bug.yml) in your browser. Beta 1 has **Copy diagnostics** instead. Paste its text into the form.
+If the app does not open, use the [same form](https://github.com/AhmaadKaleeem/messy-bun-account-switcher/issues/new?template=bug.yml) in your browser. An earlier build has **Copy diagnostics** instead. Paste its text into the form.
 
 For a security problem, use the steps in the [security policy](../SECURITY.md).
