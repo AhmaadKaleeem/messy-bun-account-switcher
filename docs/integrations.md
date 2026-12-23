@@ -20,7 +20,7 @@ Messy Bun starts the Claude Code and Codex that are installed on your computer. 
 
 In a folder that you trust, Messy Bun also loads the skills, plugins, hooks and MCP servers that you set up for these tools.
 
-Two accounts of the same provider were not tested together with live sign-ins.
+Two live Claude Code accounts answered in one chat on 22 December 2026. Each account kept its own sign-in and history. Two Codex accounts were not tested together in one chat.
 
 ## Aider
 
